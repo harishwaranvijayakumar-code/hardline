@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: hardline-proxy
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm --workspace=apps/proxy run build
+    startCommand: npm --workspace=apps/proxy run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8787
+      - key: ALLOWED_ORIGIN
+        value: "*"
+      - key: KYA_SECRET
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: hardline-web
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm --workspace=apps/web run build
+    startCommand: npm --workspace=apps/web run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: NEXT_PUBLIC_PROXY_URL
+        sync: false

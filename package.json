@@ -1,0 +1,24 @@
+{
+  "name": "hardline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seller-side deterministic pocket-margin waterfall & multi-agent quote-defense firewall against buyer AI agents.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm --workspace=apps/proxy run build && npm --workspace=apps/web run build",
+    "build:proxy": "npm --workspace=apps/proxy run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "dev:proxy": "npm --workspace=apps/proxy run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "start:proxy": "npm --workspace=apps/proxy run start",
+    "start:web": "npm --workspace=apps/web run start",
+    "test": "npm --workspace=apps/proxy run test",
+    "bench": "npm --workspace=apps/proxy run bench"
+  }
+}

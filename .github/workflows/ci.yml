@@ -1,0 +1,33 @@
+name: Hardline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  proxy:
+    name: Proxy Build, Test & Benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm install --include=dev
+      - run: npm --workspace=apps/proxy run test
+      - run: npm --workspace=apps/proxy run bench
+
+  web:
+    name: Web Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm install --include=dev
+      - run: npm --workspace=apps/web run build

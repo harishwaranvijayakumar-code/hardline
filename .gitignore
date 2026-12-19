@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+apps/proxy/audit-log.jsonl
+apps/proxy/bench/latest-results.json
+.DS_Store
+Thumbs.db

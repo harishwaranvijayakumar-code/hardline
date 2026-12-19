@@ -1,0 +1,18 @@
+{
+  "name": "@hardline/proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-runtime-dependency deterministic margin waterfall engine, KYA policy control plane, and multi-agent quote-defense gateway.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json && node dist/src/index.js",
+    "start": "node dist/src/index.js",
+    "test": "tsc -p tsconfig.json && node --test dist/test/hardline.test.js",
+    "bench": "tsc -p tsconfig.json && node dist/bench/run-bench.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
