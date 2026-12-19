@@ -248,6 +248,21 @@ Deploy two separate **Node.js Web Services** from the `main` branch with **Root 
 
 ---
 
+## Third-Party Components & Disclosure
+
+All core application logic—including the BigInt pocket-margin waterfall, binary-search counter-offer solver, KYA HMAC gate, prompt-injection firewall, COGS redaction verifier, SHA-256 hash-chained audit ledger, Control Room UI, tests, and benchmark harness—was built during the Zyrelyx Global AI Hackathon submission window (ending December 31, 2026).
+
+External frameworks, APIs, models, and platforms used:
+- **Runtime & tooling:** Node.js, TypeScript, npm workspaces, native `node --test`, GitHub Actions (CI)
+- **Backend (`apps/proxy`):** Zero third-party runtime dependencies (Node.js standard library only)
+- **Frontend (`apps/web`):** Next.js (`16.5.3`), React (`19`), Tailwind CSS v4, PostCSS, `lucide-react` (check `apps/web/package.json` to confirm)
+- **Public API & foundation model:** Google Gemini API (`gemini-3.5-flash-lite`, Free Tier via Google AI Studio) used strictly for Free-Text RFQ parsing and buyer-safe phrasing
+- **Hosting:** Render (Node.js Web Services, Free tier)
+- **Media:** Microsoft Clipchamp (text-to-speech narration for the demo video)
+- **Data:** Synthetic catalog SKUs, pricing rules, and buyer personas only (no real customer or proprietary datasets)
+
+---
+
 ## License
 
 MIT
